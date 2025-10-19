@@ -10,3 +10,22 @@ libs/__pycache_/
 *.pyc
 *.pyo
 *.pyd
+
+
+
+# =======================================
+# TYPE CHECKERS / LINTER CACHES
+# =======================================
+.mypy_cache/
+.pyre/
+.pytype/
+__pypackages__/
+.dmypy.json
+.pyre_configuration.local
+ruff_cache/
+
+# =======================================
+# DOCKER
+# =======================================
+*.pid
+docker-compose.override.yml
