@@ -1,0 +1,8 @@
+env
+.vscode/
+geckodriver geckodriver-v0.35.0-linux64.tar.gz geckodriver-v0.36.0-linux64.tar.gz geckodriver.log
+geckodriver
+geckodriver-v0.35.0-linux64.tar.gz
+geckodriver-v0.36.0-linux64.tar.gz
+geckodriver.log
+config.ini
