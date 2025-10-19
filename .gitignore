@@ -7,3 +7,6 @@ geckodriver-v0.36.0-linux64.tar.gz
 geckodriver.log
 config.ini
 libs/__pycache_/
+*.pyc
+*.pyo
+*.pyd
