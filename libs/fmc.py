@@ -90,7 +90,7 @@ def delete_current_winds_org(driver):
         driver.execute_script(f"sendButton('LK{kid}');")
 
 
-def fmc(fixes, fmc_url, jump_wpt_same_altitude):
+def fmc(fixes, fmc_url, excluded_waypoints):
     options = Options()
     options.set_preference("media.volume_scale", "0.0")
     service = Service()
@@ -116,6 +116,17 @@ def fmc(fixes, fmc_url, jump_wpt_same_altitude):
     prev_altitude = -1
     same_altitude_cnt = 0
     same_altitude = False
+
+    # VNAV (Descend winds) # INOP
+    #driver.execute_script("sendButton('vnavButton');")
+    #time.sleep(TIME_UNIT)
+    #while not " DES " in get_fmc_text(driver):
+    #    time.sleep(TIME_UNIT)
+    #    driver.execute_script("sendButton('nextButton');")
+    #    time.sleep(TIME_UNIT)
+    #driver.execute_script("sendButton('RK5');")
+    #time.sleep(TIME_UNIT)
+
     while True:
         time.sleep(3 * TIME_UNIT)
         text = get_fmc_text(driver)
@@ -131,16 +142,7 @@ def fmc(fixes, fmc_url, jump_wpt_same_altitude):
                 wind_data = [w for w in fix.get("wind_data") if int(w['altitude']) > 0 ]
                 time.sleep(TIME_UNIT)
                 selected_winds = sorted(wind_data, key=lambda w: abs(int(w['altitude']) - int(fix["altitude_feet"])))[:4]
-                if prev_altitude == int(fix['altitude_feet']):
-                    same_altitude_cnt += 1
-                    same_altitude = True
-                else:
-                    same_altitude_cnt = 0
-                    same_altitude = False
-                
-                if same_altitude == False or int(same_altitude_cnt) >= int(jump_wpt_same_altitude):
-                    same_altitude_cnt = 0
-                    same_altitude = False
+                if fix.get("name") not in excluded_waypoints:
                     write_text(driver=driver, text=f"{fix['altitude_feet']}/{fix['oat']}")
                     driver.execute_script("sendButton('RK5');")
                     delete_current_winds(driver=driver)

@@ -44,6 +44,6 @@ def parse_fixes_from_navlog(xml_data):
                     "oat": level.findtext("oat", "N/A")
                 }
                 fix_data["wind_data"].append(level_data)
-                
-        fixes.append(fix_data)
+        if fix_data.get("name") not in ("TOC", "TOD"):
+            fixes.append(fix_data)
     return fixes
