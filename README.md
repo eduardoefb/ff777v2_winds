@@ -5,7 +5,7 @@ It retrieves wind data directly from **SimBrief** and inputs it into the FMC via
 
 ---
 
-## ✈️ Overview
+## Overview
 
 Before running the script, the user must **manually set up the flight** inside the aircraft FMC:
 - Enter the **flight route** (origin → destination),
@@ -18,7 +18,7 @@ Once the route is entered, the script:
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 The script requires a configuration file named **`config.ini`** in the same directory:
 
@@ -39,12 +39,12 @@ jump_wpt_same_altitude = 0
 
 ---
 
-## 🧰 Requirements
+## Requirements
 
 - Python 3.8+
 - Selenium
-- WebDriver for your preferred browser (e.g., ChromeDriver or GeckoDriver)
-- Active FlightFactor 777 v2 running with **WebFMC enabled**
+- WebDriver for your preferred browser (only GeckoDriver is supported)
+- Active FlightFactor 777 v2 running with
 - Internet connection for SimBrief access
 
 Install dependencies:
@@ -54,20 +54,24 @@ pip install selenium
 
 ---
 
-## 🚀 Usage
+## Usage
 
 1. Ensure your **FlightFactor 777 v2** is running and **WebFMC** is accessible via browser at `http://localhost:18388/`.
 2. Confirm your flight plan is fully entered in the FMC (route, SID, STAR, approach).
 3. Update your `config.ini` with your **SimBrief username** and other preferences.
 4. Run the script:
-   ```bash
-   python3 ff777_wind_fill.py
-   ```
+```bash
+python -m venv env
+source env/bin/activate
+pip install -r requirements.txt
+time python app.py
+python3 app.py
+```
 5. The script will automatically fetch the wind data and start filling the FMC wind pages via WebFMC.
 
 ---
 
-## 🧩 Notes
+## Notes
 
 - The script uses **Selenium** to interact with the FMC buttons through the WebFMC UI.  
   Make sure your browser window is not being blocked or minimized.
@@ -75,30 +79,3 @@ pip install selenium
 - You can adjust timing and delays in the script if needed for better synchronization.
 
 ---
-
-## 🛠️ Example Output
-
-```
-Connecting to WebFMC at http://localhost:18388/
-Fetching flight plan for user: captain123
-Found 42 waypoints with valid wind data
-Skipping duplicate altitude entries...
-Filling wind data for waypoint AMVUL (ALT 5400) — DIR 095 / SPD 04
-Filling wind data for waypoint POVLI (ALT 12000) — DIR 110 / SPD 15
-...
-Completed successfully.
-```
-
----
-
-## ⚡ Optional Tuning
-
-If the WebFMC interface responds too fast or too slow, you can edit the timing parameters in the script.  
-Adjusting the delays between keystrokes or button presses can improve reliability depending on your system performance.
-
----
-
-## 📄 License
-
-This project is distributed under the MIT License.  
-You may modify or extend it freely for personal or educational use.
